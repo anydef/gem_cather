@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://clilpoemvjvae"]
+
+[ext_resource type="Texture2D" uid="uid://ccwrlyauj7l5q" path="res://assets/GameBg.png" id="1_llaio"]
+[ext_resource type="Script" uid="uid://dgt4piq6komr2" path="res://scenes/game/main.gd" id="1_uaf1y"]
+[ext_resource type="PackedScene" uid="uid://ub3rxkjhji2w" path="res://scenes/paddle/paddle.tscn" id="2_oekm8"]
+[ext_resource type="AudioStream" uid="uid://dy704ffqtco5t" path="res://assets/bgm_action_5.mp3" id="4_uaf1y"]
+[ext_resource type="AudioStream" uid="uid://kfrjbt2a7p1g" path="res://assets/spell1_0.wav" id="5_iba00"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_uaf1y")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(570.00006, 327.00003)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_llaio")
+
+[node name="Paddle" parent="." instance=ExtResource("2_oekm8")]
+position = Vector2(588, 606)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_uaf1y")
+volume_db = -80.0
+autoplay = true
+parameters/looping = false
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_iba00")
+volume_db = -25.0
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 90.0
+offset_bottom = 70.0
+accessibility_name = "Score"
+theme_override_colors/font_color = Color(0, 0.68763155, 0.69075865, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.93333334, 0.98039216, 0.19607843)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "000"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="area_entered" from="Paddle" to="." method="_on_paddle_area_entered"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_timer_timeout"]
